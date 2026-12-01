@@ -11,6 +11,7 @@
     "test:layout": "node scripts/layout-check.mjs"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "bwip-js": "^4.11.4",
     "html-to-image": "1.11.13",
     "jszip": "^3.10.2",
