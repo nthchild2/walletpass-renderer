@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://walletpass-renderer.vercel.app/sitemap.xml
