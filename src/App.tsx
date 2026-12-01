@@ -12,6 +12,7 @@ import { decodeShare, readShareHash, shareUrl } from './pass/share';
 import { loadBundle, saveBundle } from './pass/storage';
 import { getStyle, STYLE_LABELS, type ImageName, type PassBundle, type PassStyle } from './pass/types';
 import { isPlainClick, parseRoute, routePath, type Route, type Tab } from './route';
+import { applyMeta, pageMeta } from './seo';
 import { getThemePref, setThemePref, type ThemePref } from './theme';
 
 // Read once at startup: React's dev double-mount must not see the hash after it's been cleared.
@@ -35,6 +36,8 @@ export default function App() {
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
+  // Each page's own title, description and canonical URL (seo.ts).
+  useEffect(() => applyMeta(pageMeta(route)), [route.tab, route.variant]);
   const [theme, setTheme] = useState<ThemePref>(getThemePref);
   const chooseTheme = (t: ThemePref) => {
     setTheme(t);
